@@ -1,0 +1,8 @@
+name: astrbot_plugin_mia_affection
+display_name: Mia 好感度人格系统
+author: Aimerny
+desc: 为 Mia 精灵公主人设提供持久化好感度、自动事件加减分、动态 Prompt 注入和手动调试命令。
+short_desc: Mia 人格的动态好感度插件。
+version: 0.1.0
+repo: ""
+astrbot_version: ">=4.9.2"

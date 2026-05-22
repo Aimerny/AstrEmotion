@@ -1,0 +1,77 @@
+{
+  "persona_name": {
+    "description": "角色名",
+    "type": "string",
+    "hint": "动态 Prompt 中使用的角色名称。",
+    "default": "Mia"
+  },
+  "owner_name": {
+    "description": "默认交流对象名",
+    "type": "string",
+    "hint": "获取不到发送者名称时使用的兜底名字。",
+    "default": "Aimerny"
+  },
+  "initial_favorability": {
+    "description": "初始好感度",
+    "type": "int",
+    "hint": "首次建立会话状态时的默认好感度，范围建议 0-100。",
+    "default": 20
+  },
+  "special_flag_threshold": {
+    "description": "特殊偏爱阈值",
+    "type": "int",
+    "hint": "达到该好感度后，动态 Prompt 会开启特殊偏爱状态。",
+    "default": 75
+  },
+  "enable_dynamic_prompt": {
+    "description": "启用动态 Prompt 注入",
+    "type": "bool",
+    "hint": "关闭后保留命令和状态存储，但不再向模型注入额外上下文。",
+    "default": true
+  },
+  "enable_auto_scoring": {
+    "description": "启用自动事件加减分",
+    "type": "bool",
+    "hint": "根据用户消息中的关键词自动更新好感度和心情。",
+    "default": true
+  },
+  "steady_chat_bonus": {
+    "description": "普通持续交流加分",
+    "type": "int",
+    "hint": "当消息足够长但未命中特殊规则时给予的基础加分。",
+    "default": 1
+  },
+  "steady_chat_min_length": {
+    "description": "普通交流最低长度",
+    "type": "int",
+    "hint": "消息长度达到该值时，普通持续交流加分才会生效。",
+    "default": 12
+  },
+  "per_message_score_cap": {
+    "description": "单条消息最大绝对加减分",
+    "type": "int",
+    "hint": "用于限制一次消息的好感度变动幅度。",
+    "default": 5
+  },
+  "daily_decay": {
+    "description": "每日衰减值",
+    "type": "int",
+    "hint": "长时间不互动时每天降低的好感度，设置为 0 表示关闭。",
+    "default": 0
+  },
+  "scope_mode": {
+    "description": "状态作用域",
+    "type": "string",
+    "hint": "user 按用户保存状态，session 按会话保存状态。",
+    "default": "user",
+    "options": ["user", "session"],
+    "labels": ["按用户", "按会话"]
+  },
+  "manual_mutation_requires_admin": {
+    "description": "手动修改是否需要管理员",
+    "type": "bool",
+    "hint": "开启后，mia_set、mia_add、mia_reset、mia_event 仅管理员可用。",
+    "default": true
+  }
+}
+
